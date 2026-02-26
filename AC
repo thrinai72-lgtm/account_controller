@@ -1,0 +1,18 @@
+const Account = require("../models/Account");
+const crypto = require("crypto");
+
+exports.createAccount = async (req, res) => {
+  const accountNumber = crypto.randomBytes(8).toString("hex");
+
+  const account = await Account.create({
+    user: req.user.id,
+    accountNumber
+  });
+
+  res.status(201).json(account);
+};
+
+exports.getMyAccounts = async (req, res) => {
+  const accounts = await Account.find({ user: req.user.id });
+  res.json(accounts);
+};
